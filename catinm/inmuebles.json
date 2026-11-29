@@ -304,7 +304,9 @@
     "moneda": "USD",
     "destacado": "Oportunidad",
     "mapa": "https://maps.app.goo.gl/V4EKDkFVgoWLRKZY8?g_st=iw",
-    "privilegiado": true
+    "privilegiado": false,
+    "cerrado": true,
+    "vendido": true
   },
   {
     "letrero": "54",

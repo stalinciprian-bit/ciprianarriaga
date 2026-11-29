@@ -139,7 +139,7 @@ for i in data:
     mant = f'<p class="mantl"><b>Mantenimiento:</b> {esc(i["mantenimiento"])}</p>' if i.get('mantenimiento') else ''
     if i.get('mantenimiento'):
         i['caracteristicas'] = list(i.get('caracteristicas', [])) + ['Mantenimiento: ' + i['mantenimiento']]
-    cerr = '<p class="cerr"><b>Este inmueble ya no está disponible.</b> Vea otras opciones en el <a href="../">catálogo</a>.</p>' if i.get('cerrado') else ''
+    cerr = ('<p class="cerr"><b>Este inmueble fue vendido.</b> Vea otras opciones en el <a href="../">catálogo</a>.</p>' if i.get('vendido') else '<p class="cerr"><b>Este inmueble ya no está disponible.</b> Vea otras opciones en el <a href="../">catálogo</a>.</p>') if i.get('cerrado') else ''
     btns = '' if i.get('cerrado') else (f'<a class="btn" href="{wa}" target="_blank" rel="noopener">Consultar por WhatsApp</a>\n      <a class="btn alt" href="tel:+18095333060">Llamar al 809-533-3060</a>')
     dest = f'<span class="dest" style="margin-bottom:14px">★ {esc(i["destacado"])} ★</span><br>' if i.get('destacado') else ''
     page = tpl.format(dest=dest, cinta=cinta, mant=mant + opc, cerr=cerr, btns=btns, 
